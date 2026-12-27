@@ -144,6 +144,8 @@ a.nc-tag:hover{border-bottom:1px solid var(--fg)}
 /* ---------- 02 FULLSCREEN VIDEO ---------- */
 #vsec{position:relative;height:235vh;border-top:0}
 #vpin{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+#vpin:before{content:"";position:absolute;left:0;right:0;top:0;height:26%;z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.72),rgba(0,0,0,.28) 55%,transparent)}
 #vwrap{position:absolute;inset:0;pointer-events:none}
 #vfilm{width:100%;height:100%;object-fit:cover;display:block;background:#000}
 #vgrad{position:absolute;left:0;right:0;bottom:0;height:30%;pointer-events:none;
@@ -211,8 +213,7 @@ a.nc-tag:hover{border-bottom:1px solid var(--fg)}
   filter:drop-shadow(0 40px 70px rgba(0,0,0,.9)) drop-shadow(0 8px 20px rgba(0,0,0,.6))}
 .jcase .ji img{width:100%;height:100%;object-fit:contain;display:block}
 .jcase:hover .ji{transform:translateY(-14px) scale(1.02)}
-.jcase .jno{position:absolute;left:0;top:-.34em;z-index:2;font-size:clamp(70px,9vw,150px);
-  font-weight:700;letter-spacing:-.07em;line-height:.8;color:rgba(255,255,255,.07);pointer-events:none}
+.jcase .jno{display:none}
 .jc-meta{display:flex;flex-direction:column;gap:.5em;padding-left:2px}
 .jc-meta h4{font-size:clamp(30px,3.9vw,62px);font-weight:700;line-height:.9;letter-spacing:-.055em}
 .jc-meta h4 .sub{display:block;font-weight:300;font-size:.34em;letter-spacing:.06em;color:#b6b6b6;margin-top:.5em}
@@ -405,7 +406,7 @@ a.nc-tag:hover{border-bottom:1px solid var(--fg)}
 
 @media (max-width:900px){
   .slide{grid-template-columns:1fr;align-content:center;gap:20px}
-  .zrow{grid-template-columns:1fr}
+  .zrow,.zrow.rev{grid-template-columns:1fr}
   .zrow.rev .zmedia,.zrow.rev .ztext{order:0}
   .hpanel{width:86vw;grid-template-columns:1fr}
   .jcase{width:74vw}
@@ -438,6 +439,12 @@ a.nc-tag:hover{border-bottom:1px solid var(--fg)}
   .fan{width:min(92vw,420px)}
   .fan .fl{left:0;width:34%} .fan .fr{left:66%;width:34%} .fan .fm{left:25%;width:50%}
   #vtext{bottom:clamp(24px,6vh,60px)}
+  #vtext h3{font-size:clamp(30px,8.4vw,44px)}
+  #vtext .vm{font-size:12px;margin-bottom:.9em}
+  #vtext .vd{font-size:13.5px;line-height:1.8}
+  #vgrad{background:linear-gradient(to top,#000 0%,#000 26%,rgba(0,0,0,.92) 52%,rgba(0,0,0,.55) 78%,transparent 100%)}
+  .ft{flex-direction:column;align-items:flex-start;gap:clamp(26px,4vh,44px)}
+  .ft-r{width:100%;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
 </style>
@@ -524,15 +531,15 @@ function ytStep(el){
 
 /* ===================== CONTENT ===================== */
 const SEC = [
-{ no:"01", name:"지역 외주", en:"REGIONAL", cnt:"2 works", period:"2025 — 2026", type:"pin",
+{ no:"01", name:"지역 외주", en:"REGIONAL", cnt:"2 works", period:"2026", type:"pin",
   items:[
    { kpi:"104만", sub:"최고 조회수", t:"지역 축제 홍보 숏폼 제작",
-     m:"플레이플래닝 · 2025.10 – 2026.01 · 총 9편", r:"기획 · 편집 단독",
+     m:"플레이플래닝 · 2026.01 – 2026.03 · 총 9편", r:"기획 · 편집 단독",
      d:"기존 홍보 영상이 가족 단위 참가자 중심으로 구성되어 조회수가 저조했던 상황에서, 20~30대에게 익숙한 밈을 살린 AI 캐릭터 콘텐츠를 직접 제안했습니다. 축제 자체 캐릭터를 활용해 인터뷰 형식의 AI 애니메이션으로 재구성했고, 클라이언트 만족으로 타 지역축제 홍보 영상 재의뢰로 이어졌습니다.",
      media:{k:"shorts", front:"-C5mTixSDNg", face:"pyeongchang2", backs:["pyeongchang1","pyeongchang3"]} },
    { kpi:"기획부터 편집까지", sub:"단독 진행", t:"지역 역량강화사업 스케치 · 오디오북",
-     m:"원주시 · 한국농어촌공사 · 마이너스플러스백 · 2025.12 – 2026.02", r:"기획 · 메인캠 촬영 · 편집 · 색보정 · 사운드 · 자막",
-     d:"인터뷰 중심으로 갈지 자연스러운 현장 흐름을 담을지 방향이 명확하지 않았던 상황에서, 지역주민 만족이라는 사업 본래 목적을 기준으로 촬영 컨셉 방향을 설정했습니다. 이전 지자체 행사 경험을 바탕으로 필요한 인서트컷을 사전에 구상해 촬영했습니다. 완성 영상에 대한 클라이언트 만족으로 오디오북 영상 제작까지 추가 수주해 진행했습니다.",
+     m:"원주시 · 한국농어촌공사 · 마이너스플러스백 · 2026.02 – 2026.04", r:"기획 · 메인캠 촬영 · 편집 · 색보정 · 사운드 · 자막",
+     d:"인터뷰 중심으로 갈지 자연스러운 현장 흐름을 담을지 방향이 명확하지 않았던 상황에서, 지역주민 만족이라는 사업 본래 목적을 기준으로 촬영 컨셉 방향을 설정했습니다. 이전 지자체 행사 경험을 바탕으로 필요한 인서트컷을 사전에 구상해 촬영했습니다. 완성 영상에 대한 클라이언트 만족으로 오디오북 영상 제작까지 추가 수주했고, 같은 해 축제 스케치 영상도 다시 의뢰받았습니다.",
      media:{k:"wide", id:"GrSeuUCTPaU"} }
   ]},
 { no:"02", name:"제약사 영상", en:"PHARMA", cnt:"1 work", period:"2025", type:"video" },
@@ -555,7 +562,7 @@ const SEC = [
   items:[
    { kpi:"20만", sub:"유튜브 조회수", t:"이짜나언짜나(EZUZ) ‘빵댕이 흔들어라’ MV",
      m:"2022.10 · 제작 · 미술 스탭", r:"로케이션 헌팅 · 소품 세팅 · 미장센 보조 · 아티스트 케어",
-     d:"다수 인원의 안무 동선을 소화하면서 형광테이프·조명 등 미술 세팅이 가능한 장소를 찾는 것이 관건이었습니다. 로케이션 헌팅부터 소품 세팅, 미장센 연출 보조까지 전 과정에 참여했고, 음원이 틱톡 등 숏폼 플랫폼에서 챌린지로 확산되며 바이럴됐습니다.",
+     d:"다수 인원의 안무 동선을 소화하면서 형광테이프·조명 등 미술 세팅이 가능한 장소를 찾는 것이 관건이었습니다. 로케이션 헌팅부터 소품 세팅, 미장센 연출 보조까지 전 과정에 참여했고, 완성된 뮤직비디오는 유튜브 조회수 20만 회를 기록했습니다.",
      id:"tQpOPHoO4rA" },
    { kpi:"CJB 송출", sub:"지역방송 광고", t:"청주시 자치경찰위원회 홍보영상",
      m:"2022.12 · 약 10인 프로덕션 · 데이터매니저 겸 제작 보조", r:"출연자 관리 · 데이터 관리 · 컨티뉴이티",
@@ -586,7 +593,7 @@ const SEC = [
                    "연출·각본 외 편집·색보정까지 직접 진행"]],
            ["성과",["완성작은 KUFF에 출품·상영됐고, 담당 교수로부터 샷 구성과 반전 연출의 과감함, 체계성에 대해 긍정적 피드백을 받음"]],
            ["회고",["연출적 시도에 집중한 만큼, 세부 디테일 묘사와 배우 연기 디렉팅 부분은 상대적으로 아쉬움이 남음"]]] },
-   { t:"안 읽은 메세지", t2:"THE MESSAGE", cap:"할아버지가 보낸 마지막 메시지.",
+   { t:"안 읽은 메시지", t2:"THE MESSAGE", cap:"할아버지가 보낸 마지막 메시지.",
      yr:"2019 · 모션그래픽 워크숍", badge:"전시<br>2회", shot:"", cd:"cd_msg", id:"sIe-efEY-j4",
      m:"모션그래픽 워크숍 · 2019.09 – 2019.12 · 기획 · 촬영 · 편집 · 제17회 KUFF · 충남 청년작가 단체전",
      shots:[],
@@ -611,7 +618,7 @@ const SEC = [
 /* ARCHIVE — 경력 / 프로젝트 / 대외활동 */
 const ARCH=[
  {g:"경력", open:true, rows:[
-  ["영상 콘텐츠 프리랜서","브랜드·공공사업 기반 영상 콘텐츠 제작.<br>지역축제 홍보 숏폼, 스케치 필름, 오디오북, AI 콘텐츠.","2026.01 – NOW<br>개인 프리랜서","pyeongchang2"],
+  ["영상 콘텐츠 프리랜서","브랜드·공공사업 기반 영상 콘텐츠 제작.<br>지역축제 숏폼, 도고면 홍보 콘텐츠, 축제 스케치, 오디오북.","2026.01 – NOW<br>개인 프리랜서","pyeongchang2"],
   ["마케시안 헬스케어 마케팅팀","제약사 영상 제작과 현장 행사 운영.<br>POA·심포지엄 오프닝, 웨비나 송출과 VOD.","2025.01 – 2026.01<br>정규직 · 1년 재직","mpOLzlvdsno"]]},
  {g:"프로젝트", rows:[
   ["게임 소개 카드뉴스 인스타그램 운영","게임 소개 카드뉴스 채널 기획·운영.<br>리서치·디자인·카피라이팅 단독.","2026.07 – NOW<br>개인 프로젝트","card_ig1"],
@@ -619,16 +626,16 @@ const ARCH=[
   ["뷰티·쇼핑 유튜브 채널 편집","뉴욕걸즈·매라킴의 반쪽상담소 총 7편.<br>편집·자막·썸네일.","2023.01 – 2023.05<br>리얼크리에이티브 소속","5wVjjo8jMHM"],
   ["한국기술대학교 모션그래픽 및 자막 디자인","사이버 강의 모션그래픽·자막 디자인.<br>3개 섹션 36편 중 8편 담당.","2022.12 – 2023.01<br>4인 팀 프로젝트","RJEUKsETjYk"],
   ["청주시 자치경찰위원회 홍보영상","약 10인 프로덕션 데이터매니저 겸 제작 보조.<br>CJB 광고로 실제 송출.","2022.12<br>프로덕션 소속","oatTbwc2HqU"],
-  ["이짜나언짜나(EZUZ) ‘빵댕이 흔들어라’ MV","미술팀 로케이션 헌팅·소품 세팅.<br>유튜브 20만, 틱톡 챌린지 확산.","2022.10<br>프로덕션 소속","tQpOPHoO4rA"],
+  ["이짜나언짜나(EZUZ) ‘빵댕이 흔들어라’ MV","미술팀 로케이션 헌팅·소품 세팅.<br>유튜브 조회수 20만 회 기록.","2022.10<br>프로덕션 소속","tQpOPHoO4rA"],
   ["단편영화 ‘독립’ 연출","꿈을 좇는 20대의 내적 갈등.<br>연출·각본·편집·색보정.","2022.09 – 2022.12<br>단편영화 워크숍","GCKO9ppkyxk"],
-  ["낚시 유튜브 ‘광어킬러’ 채널 운영","콘텐츠 구조 재정비와 편집 전 영역.<br>평균 500 → 5,000 조회, 구독 100 → 3,000.","2020.09 – 2022.03<br>개인 · 프리랜서","y3xmyo1Nlxs"],
   ["게임 유튜브 ‘도도견’ 채널 운영","개설 초기부터 포맷 실험.<br>편집·썸네일 전 영역.","2021.03 – 2021.09<br>개인 · 프리랜서","pI1dGg5GUdk"],
-  ["그래픽비디오 ‘안 읽은 메세지’ 제작","실제 메시지 기반 콜라주 모션그래픽.<br>전시 2회 출품.","2019.09 – 2019.12<br>모션그래픽 워크숍","sIe-efEY-j4"],
+  ["낚시 유튜브 ‘광어킬러’ 채널 운영","콘텐츠 구조 재정비와 편집 전 영역.<br>평균 500 → 5,000 조회, 구독 100 → 3,000.","2020.09 – 2022.03<br>개인 · 프리랜서","y3xmyo1Nlxs"],
+  ["그래픽비디오 ‘안 읽은 메시지’ 제작","실제 메시지 기반 콜라주 모션그래픽.<br>전시 2회 출품.","2019.09 – 2019.12<br>모션그래픽 워크숍","sIe-efEY-j4"],
   ["인터뷰 다큐멘터리 ‘후레자식’ 연출","기면증을 둘러싼 아버지와의 화해.<br>교차편집으로 재구성.","2019.03 – 2019.06<br>다큐멘터리 워크숍",""]]},
  {g:"대외활동", rows:[
   ["국립현대미술관 공모 프로젝트 해시태그 2024","꿀벌 멸종을 주제로 한 전시 기획.<br>다큐 상영 + 프로젝션 맵핑 결합.","2024.03 – 2024.04<br>4인 팀 ‘위잉위잉’",""],
-  ["공주대학교 영상제 KUFF 디자인팀","굿즈·도록 디자인.<br>2019 팀원 / 2023 부헤더.","2019 · 2023<br>12인 디자인팀",""],
-  ["공주대학교 힙합동아리 ‘Burning MIC’","영상 총괄·무대연출·래퍼 참여.<br>채널 신규 개설, 구독자 약 200명.","2019.03 – 2019.12<br>3인 운영팀",""],
+  ["공주대학교 영상제 KUFF 디자인팀","굿즈·도록 디자인.<br>2019 팀원 / 2023 부팀장.","2019 · 2023<br>12인 디자인팀",""],
+  ["공주대학교 힙합동아리 ‘Burning MIC’","영상 총괄·무대연출·자작곡 10곡 공연.<br>채널 신규 개설, 구독자 약 200명.","2019 · 2023<br>3인 운영팀",""],
   ["그래픽 아트 동아리 ‘CA’","모션그래픽 작품 ‘PUSH ME’ 제작.<br>동아리 우수상 수상.","2018.03 – 2019.12<br>전시전 출품",""],
   ["방탈출 제작 동아리 ‘빅파이’","홍보 게시물·카드뉴스 기획.<br>전 타임 매진, 최우수 동아리상.","2018.03 – 2018.12<br>디자인 팀원",""]]}
 ];
@@ -1044,7 +1051,7 @@ function frame(){
   if(vs){
     const t=vs.offsetTop,h=vs.offsetHeight-vh;
     const p=clamp((y-t)/h,0,1);
-    const g=$("#vgrad"); if(g) g.style.height=(30+ease(clamp(p/.05,0,1))*50)+"%";
+    const g=$("#vgrad"); if(g) g.style.height=(30+ease(clamp(p/.05,0,1))*(MOB()?66:50))+"%";
     const vOn = p>.02;                                   /* 진입하면 바로 (계단식은 CSS 딜레이로) */
     $$("#vtext .ln").forEach(el=>el.classList.toggle("on", vOn));
   }
